@@ -1,7 +1,7 @@
 import { buildSystemPrompt } from "./prompt.js";
 import { toolDefinitions, executeTool } from "./tools.js";
 
-const LLM_BASE_URL = "https:/opencode.ai/zen/go/v1";
+const LLM_BASE_URL = "https://opencode.ai/zen/go/v1";
 const LLM_MODEL = "kimi-k2.5";
 
 const LLM_TIMEOUT_MS = 45_000;
