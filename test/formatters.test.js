@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import {
   formatForecast,
   formatBusArrivals,
+  formatPlaces,
   haversineMetres,
+  CT_HUB_2,
 } from "../src/tools.js";
 
 test("formatForecast picks the requested area", () => {
@@ -54,4 +56,21 @@ test("haversineMetres measures CT Hub 2 to Lavender MRT at under 600 m", () => {
   const lavenderMrt = { latitude: 1.3073, longitude: 103.8631 };
   const distance = haversineMetres(ctHub2, lavenderMrt);
   assert.ok(distance > 400 && distance < 550, `got ${distance}`);
+});
+
+test("formatPlaces keeps open-now status and measures from the origin", () => {
+  const places = [
+    {
+      displayName: { text: "Berseh Food Centre" },
+      rating: 4.2,
+      location: CT_HUB_2,
+      currentOpeningHours: { openNow: true },
+    },
+    { rating: null, location: CT_HUB_2 },
+  ];
+
+  assert.deepEqual(formatPlaces(places, CT_HUB_2), [
+    { name: "Berseh Food Centre", rating: 4.2, distance_m: 0, open_now: true },
+    { name: "Unnamed", rating: null, distance_m: 0, open_now: null },
+  ]);
 });
